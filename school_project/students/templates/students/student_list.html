@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Students and Teachers</title>
+</head>
+<body>
+    <h1>Students and their Teachers</h1>
+    {% for student in students %}
+        <h3>{{ student.name }} ({{ student.group }})</h3>
+        <ul>
+        {% for teacher in student.teachers.all %}
+            <li>{{ teacher.name }} – {{ teacher.subject }}</li>
+        {% empty %}
+            <li>No teachers assigned</li>
+        {% endfor %}
+        </ul>
+    {% endfor %}
+</body>
+</html>
